@@ -40,7 +40,8 @@ x-kme-env: &kme-env
   FLASK_PORT: "18000"
   LD_LIBRARY_PATH: "/opt/wolfssl/lib"
   CA_FILE: "/opt/next-door-key-simulator/certs/ca.crt.pem"
-  DEFAULT_KEY_SIZE: "32"
+  # Bits. QTEE-V relays request 256-bit keys (AES-256-GCM hop key).
+  DEFAULT_KEY_SIZE: "256"
   MAX_KEY_COUNT: "100000"
   MAX_KEYS_PER_REQUEST: "128"
   MAX_KEY_SIZE: "1024"

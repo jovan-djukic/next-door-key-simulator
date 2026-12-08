@@ -51,9 +51,13 @@ class External:
             number_of_keys = data.get('number', 1)
             key_size = data.get('size', int(os.getenv('DEFAULT_KEY_SIZE')))
         else:
-            # GET request, use default values
-            number_of_keys = 1
-            key_size = int(os.getenv('DEFAULT_KEY_SIZE'))
+            # GET request: ETSI GS QKD 014 passes number and size as query
+            # parameters; both are optional.
+            try:
+                number_of_keys = int(request.args.get('number', 1))
+                key_size = int(request.args.get('size', os.getenv('DEFAULT_KEY_SIZE')))
+            except ValueError:
+                return {'message': 'number and size must be integers.'}, 400
 
         # Validate data
         if number_of_keys > int(os.getenv('MAX_KEYS_PER_REQUEST')):
